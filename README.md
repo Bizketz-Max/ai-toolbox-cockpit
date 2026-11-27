@@ -342,3 +342,7 @@ python -m pip wheel --no-deps --no-build-isolation . --wheel-dir dist
 ```
 
 Command tests cover toolbox operations and representative llama.cpp, DS4, Gufo, vLLM, and ComfyUI launch construction. The Textual smoke test mocks container inspection and the update network call.
+
+## License
+
+The NIMO-STACK-specific additions in this fork are MIT licensed; see [`LICENSE`](LICENSE). The upstream project publishes no license file, so upstream code and catalog data are not re-licensed here.
