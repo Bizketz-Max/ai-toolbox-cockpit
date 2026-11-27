@@ -1113,6 +1113,243 @@
               "args": "--temp 1 --top-p 1 --top-k 0 --min-p 0 --reasoning on --chat-template-kwargs '{\"reasoning_effort\":\"high\"}'"
             }
           }
+        },
+        {
+          "id": "nimo-coder",
+          "name": "NIMO coder \u2014 Qwen3-Coder-Next 80B-A3B",
+          "repo": "unsloth/Qwen3-Coder-Next-GGUF",
+          "description": "Coding and pentest driver; 2x64k slots.",
+          "match_filename_patterns": [
+            "Qwen3-Coder-Next-UD-Q4_K_XL.gguf"
+          ],
+          "server_defaults": {
+            "context_size": 131072,
+            "batch_size": 2048,
+            "ubatch_size": 1024,
+            "parallel_sequences": 2,
+            "gpu_layers": 999,
+            "kv_cache_type": "q8_0",
+            "flash_attention": true,
+            "load_mode": "none"
+          },
+          "toolbox_defaults": {
+            "nimo-strix-halo-llama-vulkan-radv": {
+              "context_size": 131072,
+              "parallel_sequences": 2,
+              "kv_cache_type": "q8_0",
+              "flash_attention": true,
+              "load_mode": "none"
+            }
+          },
+          "default_inference_profile": "NIMO baseline",
+          "inference_profiles": {
+            "NIMO baseline": {
+              "description": "Matching llama-swap.yaml flags; cache reuse off.",
+              "args": "--metrics --slots"
+            },
+            "NIMO + cache reuse": {
+              "description": "Adds --cache-reuse 256 for stable agent prefixes; canary-test tool calls.",
+              "args": "--cache-reuse 256 --metrics --slots"
+            }
+          }
+        },
+        {
+          "id": "nimo-researcher",
+          "name": "NIMO researcher \u2014 Qwen3-Next-80B-A3B",
+          "repo": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+          "description": "Long-context synthesis; ~3 GiB q8 KV at 256k.",
+          "match_filename_patterns": [
+            "Qwen3-Next-80B-A3B-Instruct-UD-Q4_K_XL.gguf"
+          ],
+          "server_defaults": {
+            "context_size": 262144,
+            "batch_size": 2048,
+            "ubatch_size": 1024,
+            "parallel_sequences": 1,
+            "gpu_layers": 999,
+            "kv_cache_type": "q8_0",
+            "flash_attention": true,
+            "load_mode": "none"
+          },
+          "toolbox_defaults": {
+            "nimo-strix-halo-llama-vulkan-radv": {
+              "context_size": 262144,
+              "parallel_sequences": 1,
+              "kv_cache_type": "q8_0",
+              "flash_attention": true,
+              "load_mode": "none"
+            }
+          },
+          "default_inference_profile": "NIMO baseline",
+          "inference_profiles": {
+            "NIMO baseline": {
+              "description": "Matching llama-swap.yaml flags; cache reuse off.",
+              "args": "--metrics --slots"
+            },
+            "NIMO + cache reuse": {
+              "description": "Adds --cache-reuse 256 for stable agent prefixes; canary-test tool calls.",
+              "args": "--cache-reuse 256 --metrics --slots"
+            }
+          }
+        },
+        {
+          "id": "nimo-reasoner",
+          "name": "NIMO reasoner \u2014 gpt-oss-120b MXFP4",
+          "repo": "ggml-org/gpt-oss-120b-GGUF",
+          "description": "Critique/review; native harmony tool format.",
+          "match_filename_patterns": [
+            "gpt-oss-120b-MXFP4.gguf"
+          ],
+          "server_defaults": {
+            "context_size": 131072,
+            "batch_size": 2048,
+            "ubatch_size": 1024,
+            "parallel_sequences": 1,
+            "gpu_layers": 999,
+            "kv_cache_type": "q8_0",
+            "flash_attention": true,
+            "load_mode": "none"
+          },
+          "toolbox_defaults": {
+            "nimo-strix-halo-llama-vulkan-radv": {
+              "context_size": 131072,
+              "parallel_sequences": 1,
+              "kv_cache_type": "q8_0",
+              "flash_attention": true,
+              "load_mode": "none"
+            }
+          },
+          "default_inference_profile": "NIMO baseline",
+          "inference_profiles": {
+            "NIMO baseline": {
+              "description": "Matching llama-swap.yaml flags; cache reuse off.",
+              "args": "--metrics --slots"
+            },
+            "NIMO + cache reuse": {
+              "description": "Adds --cache-reuse 256 for stable agent prefixes; canary-test tool calls.",
+              "args": "--cache-reuse 256 --metrics --slots"
+            }
+          }
+        },
+        {
+          "id": "nimo-fast",
+          "name": "NIMO fast \u2014 Qwen3-30B-A3B-2507",
+          "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+          "description": "Resident routing/compression/subagents.",
+          "match_filename_patterns": [
+            "Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf"
+          ],
+          "server_defaults": {
+            "context_size": 32768,
+            "batch_size": 2048,
+            "ubatch_size": 1024,
+            "parallel_sequences": 4,
+            "gpu_layers": 999,
+            "kv_cache_type": "q8_0",
+            "flash_attention": true,
+            "load_mode": "none"
+          },
+          "toolbox_defaults": {
+            "nimo-strix-halo-llama-vulkan-radv": {
+              "context_size": 32768,
+              "parallel_sequences": 4,
+              "kv_cache_type": "q8_0",
+              "flash_attention": true,
+              "load_mode": "none"
+            }
+          },
+          "default_inference_profile": "NIMO baseline",
+          "inference_profiles": {
+            "NIMO baseline": {
+              "description": "Matching llama-swap.yaml flags; cache reuse off.",
+              "args": "--metrics --slots"
+            },
+            "NIMO + cache reuse": {
+              "description": "Adds --cache-reuse 256 for stable agent prefixes; canary-test tool calls.",
+              "args": "--cache-reuse 256 --metrics --slots"
+            }
+          }
+        },
+        {
+          "id": "nimo-vision",
+          "name": "NIMO vision \u2014 Qwen3-VL-30B-A3B",
+          "repo": "unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF",
+          "description": "Screenshot/UI/PDF recon; load mmproj-F16.gguf as projector.",
+          "match_filename_patterns": [
+            "Qwen3-VL-30B-A3B-Instruct-UD-Q4_K_XL.gguf"
+          ],
+          "server_defaults": {
+            "context_size": 65536,
+            "batch_size": 2048,
+            "ubatch_size": 1024,
+            "parallel_sequences": 1,
+            "gpu_layers": 999,
+            "kv_cache_type": "q8_0",
+            "flash_attention": true,
+            "load_mode": "none"
+          },
+          "toolbox_defaults": {
+            "nimo-strix-halo-llama-vulkan-radv": {
+              "context_size": 65536,
+              "parallel_sequences": 1,
+              "kv_cache_type": "q8_0",
+              "flash_attention": true,
+              "load_mode": "none"
+            }
+          },
+          "default_inference_profile": "NIMO baseline",
+          "inference_profiles": {
+            "NIMO baseline": {
+              "description": "Matching llama-swap.yaml flags; cache reuse off.",
+              "args": "--metrics --slots"
+            },
+            "NIMO + cache reuse": {
+              "description": "Adds --cache-reuse 256 for stable agent prefixes; canary-test tool calls.",
+              "args": "--cache-reuse 256 --metrics --slots"
+            }
+          },
+          "vision_projector": {
+            "patterns": [
+              "mmproj-F16.gguf"
+            ]
+          }
+        },
+        {
+          "id": "nimo-embed",
+          "name": "NIMO embed \u2014 Qwen3-Embedding-8B Q8_0",
+          "repo": "Qwen/Qwen3-Embedding-8B-GGUF",
+          "description": "Research recall; 4096-dim, prefix queries with retrieval instruction.",
+          "match_filename_patterns": [
+            "Qwen3-Embedding-8B-Q8_0.gguf"
+          ],
+          "server_defaults": {
+            "context_size": 8192,
+            "batch_size": 2048,
+            "ubatch_size": 1024,
+            "parallel_sequences": 2,
+            "gpu_layers": 999,
+            "kv_cache_type": "q8_0",
+            "flash_attention": true,
+            "load_mode": "none"
+          },
+          "toolbox_defaults": {
+            "nimo-strix-halo-llama-vulkan-radv": {
+              "context_size": 8192,
+              "parallel_sequences": 2,
+              "kv_cache_type": "q8_0",
+              "flash_attention": true,
+              "load_mode": "none"
+            }
+          },
+          "default_inference_profile": "NIMO embeddings",
+          "inference_profiles": {
+            "NIMO embeddings": {
+              "description": "Prefix queries with the retrieval instruction; embed documents raw.",
+              "args": ""
+            }
+          },
+          "server_mode": "embedding",
+          "pooling": "last"
         }
       ]
     },
@@ -3893,6 +4130,66 @@
               }
             }
           ]
+        },
+        {
+          "id": "nimo-halogen-coder-v2",
+          "name": "NIMO coder \u2014 Halogen Qwen3.8-Flash-Next v2",
+          "repo": "peonist-ai/halogen-qwen3.8-flash-next",
+          "revision": "3648cf1e6a3143e8946d52301570f26003c0bdb0",
+          "quant": "v2",
+          "checkpoint": "qwen38-flash-next-v2.hgn",
+          "ngram_table": "qwen38-flash-next-ngram.hgn",
+          "tokenizer_dir": "tokenizer",
+          "recommended": true,
+          "fast_draft_head": {
+            "path": "qwen38-flash-next-drafter-r2-ht4.hgn",
+            "size_bytes": 1488276864,
+            "source": {
+              "repo": "peonist-ai/halogen-qwen3.8-flash-next",
+              "revision": "05ec74b75cd68c4d6486d15825f2fc73b2ffe304"
+            }
+          },
+          "files": [
+            {
+              "path": "qwen38-flash-next-v2.hgn",
+              "size_bytes": 66687678432
+            },
+            {
+              "path": "qwen38-flash-next-ngram.hgn",
+              "size_bytes": 51200246144
+            },
+            {
+              "path": "tokenizer/chat_template.jinja",
+              "size_bytes": 8952
+            },
+            {
+              "path": "tokenizer/generation_config.json",
+              "size_bytes": 202
+            },
+            {
+              "path": "tokenizer/merges.txt",
+              "size_bytes": 3353259
+            },
+            {
+              "path": "tokenizer/tokenizer.json",
+              "size_bytes": 12809320
+            },
+            {
+              "path": "tokenizer/tokenizer_config.json",
+              "size_bytes": 17928
+            },
+            {
+              "path": "tokenizer/vocab.json",
+              "size_bytes": 6722759
+            }
+          ],
+          "served_model_name": "coder",
+          "server_defaults": {
+            "context": 262144,
+            "pool": 524288,
+            "slots": 4
+          },
+          "description": "Matches deploy/halogen/halogen.env.example; same coder alias as llama-swap mode."
         }
       ]
     },

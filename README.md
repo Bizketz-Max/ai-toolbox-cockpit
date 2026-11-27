@@ -16,6 +16,8 @@ Choose the hardware platform once, then use one cockpit to:
 
 The cockpit does not pretend these backends are interchangeable. Each backend owns its model semantics, server form, validation, and command builder. Shared container behavior lives in one runtime layer.
 
+> **NIMO-STACK fork:** this fork adds a pinned `nimo-vulkan` runtime, a digest-pinned Vulkan toolbox and six `NIMO …` model profiles (plus a `coder`-aliased Halogen profile) for the 128 GB Ryzen AI Max+ 395 appliance. See [`docs/NIMO_STACK.md`](docs/NIMO_STACK.md). Everything else mirrors upstream.
+
 ## Install
 
 Install the current GitHub version in an isolated environment:

@@ -116,6 +116,20 @@
         "-v",
         "/dev/dri/by-path:/dev/dri/by-path:ro"
       ]
+    },
+    "nimo-vulkan": {
+      "engine_args": [
+        "--device",
+        "/dev/dri",
+        "--group-add",
+        "video",
+        "--security-opt",
+        "seccomp=unconfined",
+        "--env",
+        "AMD_VULKAN_ICD=RADV",
+        "--env",
+        "RADV_PERFTEST=nogttspill"
+      ]
     }
   },
   "toolboxes": [
@@ -2256,6 +2270,34 @@
         "models": "experimental",
         "server": "experimental"
       }
+    },
+    {
+      "id": "nimo-strix-halo-llama-vulkan-radv",
+      "backend": "llama_cpp",
+      "name": "NIMO Vulkan RADV (pinned)",
+      "container_name": "nimo-llama-vulkan-radv",
+      "group": "NIMO-STACK",
+      "image": "docker.io/kyuz0/amd-strix-halo-toolboxes@sha256:526bf240688c03e6900f6a4367b70286700b1fbd18037aa2196030c6394845b3",
+      "channel": "stable",
+      "maturity": "stable",
+      "description": "Digest-pinned gfx1151 Vulkan image used by NIMO-STACK. Flags match deploy/server/llama-swap.yaml.",
+      "runtime_profile": "nimo-vulkan",
+      "supports_load_mode": true,
+      "features": {
+        "interactive": "supported",
+        "server": "supported",
+        "models": "supported"
+      },
+      "backend_config": {
+        "supported_model_ids": [
+          "nimo-coder",
+          "nimo-researcher",
+          "nimo-reasoner",
+          "nimo-fast",
+          "nimo-vision",
+          "nimo-embed"
+        ]
+      }
     }
   ],
   "platforms": [
@@ -2281,7 +2323,8 @@
         "strix-comfyui-latest",
         "strix-comfyui-dev",
         "strix-halo-halogen-flash",
-        "strix-halo-maya-rocm-10-0"
+        "strix-halo-maya-rocm-10-0",
+        "nimo-strix-halo-llama-vulkan-radv"
       ],
       "defaults": {
         "llama_cpp": "strix-halo-llama-rocm-10-0",
